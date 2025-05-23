@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 class="text-center">📝 {{ quiz[2] }} - Quiz</h2>
+
+    <form action="{{ url_for('submit_quiz', quiz_id=quiz[0]) }}" method="POST">
+        {% for question in questions %}
+            <div class="card mt-3">
+                <div class="card-header">
+                    <strong>Q{{ loop.index }}: {{ question[2] }}</strong>
+                </div>
+                <div class="card-body">
+                    {% for i in range(4) %}
+                        <div class="form-check">
+                            <input type="radio" class="form-check-input" 
+                                   name="{{ question[0] }}"
+                                   value="{{ i+1 }}" required>
+                            <label class="form-check-label">
+                                {{ question[i+3] }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-success mt-3">✅ Submit Quiz</button>
+    </form>
+
+    <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary mt-3">⬅️ Back</a>
+</div>
+</body>
+</html>
